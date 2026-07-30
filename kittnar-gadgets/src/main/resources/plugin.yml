@@ -3,7 +3,7 @@ version: '${version}'
 main: cz.kittnar.gadgets.KittnarGadgetsPlugin
 api-version: '1.21'
 description: Originalní kosmetické gadgety (rybářské/mořeplavecké téma) - "Kittnar"
-website: https://kittnar.cz
+website: github.com/Kittnar
 authors: [Kittnar]
 load: POSTWORLD
 
