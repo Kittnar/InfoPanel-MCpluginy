@@ -10,7 +10,7 @@ qplay/
 ├── docker-compose.yml     MySQL + Adminer pro lokální vývoj
 ├── qplay-plugin/          Paper plugin (Java) - hráčská data, ekonomika, VIP
 ├── qplay-api/             Spring Boot REST API - auth, panelové operace
-├── qplay-web/             Next.js frontend - webový panel (viz screenshot)
+├── qplay-web/             Next.js frontend - webový panel
 └── kittnar-gadgets/       Paper plugin (Java) - originální kosmetické gadgety
 ```
 
