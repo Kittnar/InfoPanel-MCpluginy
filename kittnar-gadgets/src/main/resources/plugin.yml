@@ -1,0 +1,26 @@
+name: KittnarGadgets
+version: '${version}'
+main: cz.kittnar.gadgets.KittnarGadgetsPlugin
+api-version: '1.21'
+description: Originalní kosmetické gadgety (rybářské/mořeplavecké téma) - "Kittnar"
+website: https://kittnar.cz
+authors: [Kittnar]
+load: POSTWORLD
+
+commands:
+  gadgets:
+    description: Otevře menu s tvými gadgety
+    usage: /gadgets [equip <id>|unequip]
+    permission: kittnar.gadgets.use
+  kittnar:
+    description: Administrace Kittnar Gadgets
+    usage: /kittnar unlock <hráč> <gadget> | /kittnar reload
+    permission: kittnar.admin
+
+permissions:
+  kittnar.gadgets.use:
+    description: Umožňuje používat příkaz /gadgets
+    default: true
+  kittnar.admin:
+    description: Administrátorský přístup (odemykání gadgetů, reload)
+    default: op

@@ -1,0 +1,107 @@
+# QPlay – hlavní herní plugin
+#
+# Pozn.: Používán klasický (legacy) plugin.yml formát s JavaPlugin +
+# CommandExecutor/TabCompleter místo nového paper-plugin.yml +
+# Brigadier lifecycle API. Paper tento formát nadále plně podporuje
+# i na verzi 26.x - zvoleno kvůli stabilitě a ověřitelnosti API
+# (viz README.md, sekce "Technická část").
+
+name: QPlay
+version: '${version}'
+main: cz.qplay.plugin.QPlayPlugin
+api-version: '1.21'
+description: Synchronizace hráčských dat (coins, crates, VIP, playtime...) s webovým panelem QPlay
+website: github.com/Kittnar
+authors: Kittnar
+load: POSTWORLD
+
+commands:
+  coins:
+    description: Zobrazí nebo spravuje coiny hráče
+    usage: /coins [hráč] | /coins give <hráč> <množství> | /coins take <hráč> <množství>
+    permission: qplay.coins
+  crates:
+    description: Zobrazí nebo spravuje bedny (crates) hráče
+    usage: /crates [hráč] | /crates give <hráč> <množství>
+    permission: qplay.crates
+  vip:
+    description: Zobrazí nebo spravuje VIP status hráče
+    usage: /vip [hráč] | /vip give <hráč> <dny|navždy>
+    permission: qplay.vip
+  qplay:
+    description: Administrace QPlay pluginu
+    usage: /qplay reload
+    permission: qplay.admin
+  ban:
+    description: Zabanuje hráče natrvalo
+    usage: /ban <hráč> <důvod...>
+    permission: qplay.ban
+  tempban:
+    description: Zabanuje hráče na omezenou dobu
+    usage: /tempban <hráč> <hodiny> <důvod...>
+    permission: qplay.ban
+  unban:
+    description: Zruší aktivní ban hráče
+    usage: /unban <hráč> <důvod...>
+    permission: qplay.unban
+  mute:
+    description: Umlčí hráče natrvalo
+    usage: /mute <hráč> <důvod...>
+    permission: qplay.mute
+  tempmute:
+    description: Umlčí hráče na omezenou dobu
+    usage: /tempmute <hráč> <hodiny> <důvod...>
+    permission: qplay.mute
+  unmute:
+    description: Zruší aktivní mute hráče
+    usage: /unmute <hráč> <důvod...>
+    permission: qplay.unmute
+  lookup:
+    description: Zobrazí profil a historii banů/mutů hráče
+    usage: /lookup <hráč>
+    permission: qplay.lookup
+  ticket:
+    description: Založí ticket na podporu přímo ze hry
+    usage: /ticket <zpráva...>
+    permission: qplay.ticket
+
+permissions:
+  qplay.coins:
+    description: Umožňuje zobrazit vlastní coiny
+    default: true
+  qplay.coins.others:
+    description: Umožňuje zobrazit/spravovat coiny ostatních hráčů
+    default: op
+  qplay.crates:
+    description: Umožňuje zobrazit vlastní crates
+    default: true
+  qplay.crates.others:
+    description: Umožňuje spravovat crates ostatních hráčů
+    default: op
+  qplay.vip:
+    description: Umožňuje zobrazit vlastní VIP status
+    default: true
+  qplay.vip.others:
+    description: Umožňuje udělovat VIP ostatním hráčům
+    default: op
+  qplay.admin:
+    description: Administrátorský přístup k QPlay pluginu
+    default: op
+  qplay.ban:
+    description: Umožňuje bany a tempbany hráčů
+    default: op
+  qplay.unban:
+    description: Umožňuje rušit aktivní bany hráčů
+    default: op
+  qplay.mute:
+    description: Umožňuje muty a tempmuty hráčů
+    default: op
+  qplay.unmute:
+    description: Umožňuje rušit aktivní muty hráčů
+    default: op
+  qplay.lookup:
+    description: Umožňuje zobrazit profil a historii banů/mutů hráče
+    default: op
+  qplay.ticket:
+    description: Umožňuje založit ticket na podporu přímo ze hry
+    default: true

@@ -1,0 +1,37 @@
+# =====================================================================
+# Kittnar Gadgets – konfigurace
+# =====================================================================
+
+storage:
+  # sqlite (výchozí, zero-config, jeden soubor v plugin-data složce) nebo mysql
+  type: sqlite
+  mysql:
+    host: 127.0.0.1
+    port: 3306
+    name: kittnar
+    user: kittnar
+    password: kittnar
+
+# Fyzická položka, kterou hráč používá k aktivaci aktuálně vybaveného gadgetu
+# (pravý klik ve vzduchu i na blok).
+control-item:
+  material: NAUTILUS_SHELL
+  name: "&b&lKittnar Gadget Box"
+  slot: 8   # poslední slot hotbaru; -1 = nepřidávat automaticky do inventáře
+
+api:
+  enabled: true
+  port: 8090
+  # Výchozí hodnota se použije, jen pokud NENÍ nastavená env proměnná
+  # KITTNAR_API_KEY na stroji, kde server běží (ta má vždy přednost) -
+  # v produkci vždy nastav env proměnnou, ať klíč není v gitu!
+  api-key: "change-this-api-key"
+
+messages:
+  prefix: "&8[&bKittnar&8] &7"
+  no-permission: "&cNa to nemáš oprávnění."
+  gadget-locked: "&cTento gadget ještě nemáš odemčený."
+  gadget-equipped: "&aVybaven gadget: &b%gadget%"
+  gadget-unequipped: "&7Gadget odebrán."
+  gadget-cooldown: "&cGadget se ještě nabíjí (&e%seconds%s&c)."
+  no-gadget-equipped: "&cNemáš vybavený žádný gadget. Otevři &b/gadgets&c."

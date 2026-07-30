@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: qplay-api
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:qplay}?useSSL=false&serverTimezone=UTC&characterEncoding=utf8
+    username: ${DB_USER:qplay}
+    password: ${DB_PASSWORD:qplay}
+  jpa:
+    hibernate:
+      # DDL vlastní schéma.sql (viz db/schema.sql v kořeni repa) - Hibernate jen ověřuje mapování
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    default-property-inclusion: non_null
+
+qplay:
+  jwt:
+    # V produkci VŽDY přepsat env proměnnou QPLAY_JWT_SECRET (min. 256 bitů)!
+    secret: ${QPLAY_JWT_SECRET:change-this-secret-in-production-min-32-chars-long!!}
+    access-token-ttl-minutes: 15
+    refresh-token-ttl-days: 30
+    cookie-name: qplay_token
+    cookie-secure: ${QPLAY_COOKIE_SECURE:false}
+  cors:
+    allowed-origins: ${QPLAY_WEB_ORIGIN:http://localhost:3000}
+  roles:
+    # Herní skupina (players.group_name) -> seznam oprávnění, kumulativně.
+    # Skupina, která tu chybí, dostane automaticky jen PLAYER.
+    "Hráč": [PLAYER]
+    "VIP": [PLAYER]
+    "Helper": [PLAYER, MODERATOR]
+    "Moderátor": [PLAYER, MODERATOR]
+    "Admin": [PLAYER, MODERATOR, ADMIN]
+    "Majitel": [PLAYER, MODERATOR, ADMIN, OWNER]
+
+logging:
+  level:
+    cz.qplay: INFO
+    org.springframework.security: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-qplay-red: #e5342a;
+  --color-qplay-red-dark: #c62a21;
+  --color-sidebar: #2b2b2f;
+  --color-sidebar-hover: #38383d;
+  --color-topbar: #232326;
+  --color-app-bg: #ececee;
+  --color-ok: #1fa858;
+}
+
+body {
+  background: var(--color-app-bg);
+  color: #1f2023;
+}

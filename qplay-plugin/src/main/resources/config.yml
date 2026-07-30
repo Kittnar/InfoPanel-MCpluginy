@@ -1,0 +1,28 @@
+# =====================================================================
+# QPlay – konfigurace pluginu
+# =====================================================================
+
+database:
+  host: 127.0.0.1
+  port: 3306
+  name: qplay
+  user: qplay
+  password: qplay
+  pool-size: 10
+  # Zapsat do DB "params" nize, pokud potrebujes SSL/timezone apod.
+  jdbc-params: "useSSL=false&serverTimezone=UTC&characterEncoding=utf8"
+
+sync:
+  # Jak často (v tickách, 20 tick = 1s) se dopočítává a ukládá playtime
+  # online hráčů do DB, aby ho panel viděl skoro v reálném čase.
+  playtime-flush-interval-ticks: 1200   # 60s
+
+economy:
+  starting-coins: 0
+  starting-crates: 0
+
+messages:
+  prefix: "&8[&cQPlay&8] &7"
+  no-permission: "&cNa tento příkaz nemáš oprávnění."
+  player-not-found: "&cHráč '%player%' nebyl nalezen (musí být alespoň jednou online)."
+  invalid-amount: "&cNeplatné množství."

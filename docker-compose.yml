@@ -1,0 +1,41 @@
+version: "3.9"
+
+# Lokální vývojové prostředí pro QPlay:
+#  - MySQL 8 se sdíleným schématem (plugin i API čtou/píší do stejné DB)
+#  - Adminer pro rychlou kontrolu dat v prohlížeči (http://localhost:8081)
+#
+# Spuštění:  docker compose up -d
+# Adminer:   http://localhost:8081  (server: mysql, user: qplay, heslo: qplay, db: qplay)
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: qplay-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: qplay
+      MYSQL_USER: qplay
+      MYSQL_PASSWORD: qplay
+    ports:
+      - "3306:3306"
+    volumes:
+      - qplay_mysql_data:/var/lib/mysql
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  adminer:
+    image: adminer:latest
+    container_name: qplay-adminer
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    depends_on:
+      - mysql
+
+volumes:
+  qplay_mysql_data:
