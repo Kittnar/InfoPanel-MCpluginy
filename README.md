@@ -1,4 +1,4 @@
-# QPlay + Kittnar Gadgets
+# DETAILNÍ POPIS: QPlay + Kittnar Gadgets
 
 Kompletní hráčský infopanel (podle přiloženého screenshotu) propojený s Minecraft
 serverem, plus samostatný originální gadget systém **Kittnar** pro rybářsky
@@ -101,7 +101,7 @@ neobsahuje žádné "coming soon" zástupné obrazovky:
 Všechny moduly respektují rolový model (Hráč/VIP/Helper/Moderátor/Admin/
 Majitel) jak na backendu (`@PreAuthorize`), tak v navigaci panelu.
 
-## Technická část (a jejich důvody)
+## Technická část
 
 - **Minecraft/Paper verze:** Mojang od roku 2026 přešel na verzování
   rok.vydání (26.1, 26.2...). `qplay-plugin` i `kittnar-gadgets` cílí na
@@ -163,7 +163,7 @@ Kotva na zádech (komediální "těžká kotva").
 - Úložiště: SQLite (`data.db` v datové složce pluginu, zero-config) nebo MySQL
   přepnutím `storage.type` v `config.yml`.
 
-## DALŠÍ INFORMACE, VÝVOJ DO BUDOUCNA A ZÁMĚR:
+## DALŠÍ INFORMACE, MOŽNOST NASTAVENÍ A ÚPRAV
 
 1. Spusť `./gradlew build` u obou Java projektů a oprav, co ti Gradle nahlásí
    (viz sekce výše - realisticky drobnosti).
