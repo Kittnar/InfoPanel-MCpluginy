@@ -1,4 +1,4 @@
-# QPlay + Kittnar Gadgets — monorepo
+# QPlay + Kittnar Gadgets
 
 Kompletní hráčský infopanel (podle přiloženého screenshotu) propojený s Minecraft
 serverem, plus samostatný originální gadget systém **Kittnar** pro rybářsky
